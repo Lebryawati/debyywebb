@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorium Fisika Teori dan Komputasi - FMIPA Unhas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variabel Warna */
+        :root {
+            --primary-red: #c62828;
+            --secondary-red: #ff5252;
+            --primary-blue: #0d47a1;
+            --secondary-blue: #1976d2;
+            --dark-blue: #00264d;
+            --light-blue: #bbdefb;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #424242;
+        }
+
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Background Galaksi dan Bintang */
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Header dan Navigasi */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 60px;
+            transition: all 0.3s ease;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--light-blue);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover, 
+        nav ul li a.active {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(13, 71, 161, 0.8), rgba(198, 40, 40, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%2300244d"/></svg>');
+            padding: 4rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            height: 200px;
+            background: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Card Styles */
+        .card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--primary-red);
+        }
+
+        .card h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary-red);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Dosen & Mahasiswa Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .profile-img {
+            height: 200px;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-blue);
+            font-size: 3rem;
+            overflow: hidden;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            padding: 1.5rem;
+        }
+
+        .profile-info h3 {
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: var(--light-gray);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .admin-section h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-section h3 i {
+            color: var(--secondary-red);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-red);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-red);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        .btn-danger {
+            background-color: #d32f2f;
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background-color: #f44336;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-blue), #000);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 60px;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary-red);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--light-gray);
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-red);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-red);
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            color: var(--white);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                margin-bottom: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-info {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Bintang -->
+    <div id="stars"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img id="logo-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23ffffff'/><circle cx='50' cy='50' r='40' fill='%230d47a1'/><text x='50' y='58' font-family='Arial' font-size='14' text-anchor='middle' fill='white'>UNHAS</text></svg>" alt="Logo Unhas">
+                <div class="logo-text">
+                    <h1>Laboratorium Fisika Teori dan Komputasi</h1>
+                    <p>FMIPA Universitas Hasanuddin</p>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="beranda">Beranda</a></li>
+                    <li><a href="#" class="nav-link" data-page="info-lab">Info Lab</a></li>
+                    <li><a href="#" class="nav-link" data-page="dosen">Dosen</a></li>
+                    <li><a href="#" class="nav-link" data-page="mahasiswa">Mahasiswa</a></li>
+                    <li><a href="#" class="nav-link" data-page="penelitian">Penelitian</a></li>
+                    <li><a href="#" class="nav-link" data-page="admin">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Halaman Beranda -->
+        <section id="beranda" class="page active">
+            <div class="hero">
+                <h1>Selamat Datang di Laboratorium Fisika Teori dan Komputasi</h1>
+                <p>Laboratorium Fisika Teori dan Komputasi FMIPA Unhas merupakan pusat penelitian dan pengembangan di bidang fisika teori dan komputasi yang mendukung kegiatan akademik dan penelitian dosen serta mahasiswa.</p>
+            </div>
+
+            <div class="card">
+                <h2>Galeri Laboratorium</h2>
+                <div class="gallery" id="gallery-container">
+                    <!-- Gambar akan dimuat secara dinamis -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman Info Lab -->
+        <section id="info-lab" class="page">
+            <div class="card">
+                <h2>Informasi Laboratorium</h2>
+                <p>Laboratorium Fisika Teori dan Komputasi FMIPA Unhas didirikan pada tahun 2005 dengan tujuan untuk mendukung penelitian dan pengembangan di bidang fisika teori dan komputasi.</p>
+                
+                <h3 style="margin-top: 1.5rem;">Fasilitas</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Komputer dengan spesifikasi tinggi untuk simulasi</li>
+                    <li>Software khusus untuk pemodelan dan komputasi fisika</li>
+                    <li>Perpustakaan digital dengan akses jurnal internasional</li>
+                    <li>Ruang diskusi dan presentasi</li>
+                </ul>
+                
+                <h3 style="margin-top: 1.5rem;">Kegiatan</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Penelitian dosen dan mahasiswa</li>
+                    <li>Seminar dan workshop berkala</li>
+                    <li>Pembimbingan skripsi dan tesis</li>
+                    <li>Kolaborasi dengan institusi penelitian lainnya</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Halaman Dosen -->
+        <section id="dosen" class="page">
+            <div class="card">
+                <h2>Dosen Laboratorium Fisika Teori dan Komputasi</h2>
+                <p>Berikut adalah daftar dosen yang tergabung dalam Laboratorium Fisika Teori dan Komputasi FMIPA Unhas:</p>
+                
+                <div class="grid-container" id="dosen-container">
+                    <!-- Dosen akan dimuat secara dinamis -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman Mahasiswa -->
+        <section id="mahasiswa" class="page">
+            <div class="card">
+                <h2>Mahasiswa Laboratorium Fisika Teori dan Komputasi</h2>
+                <p>Berikut adalah daftar mahasiswa yang tergabung dalam Laboratorium Fisika Teori dan Komputasi FMIPA Unhas:</p>
+                
+                <table id="mahasiswa-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>NIM</th>
+                            <th>Program Studi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mahasiswa-body">
+                        <!-- Data mahasiswa akan dimuat secara dinamis -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Halaman Penelitian -->
+        <section id="penelitian" class="page">
+            <div class="card">
+                <h2>Penelitian Laboratorium Fisika Teori dan Komputasi</h2>
+                <p>Berikut adalah daftar penelitian yang sedang dan telah dilakukan di Laboratorium Fisika Teori dan Komputasi FMIPA Unhas:</p>
+                
+                <table id="penelitian-table">
+                    <thead>
+                        <tr>
+                            <th>Judul Penelitian</th>
+                            <th>Nama Peneliti</th>
+                            <th>NIM</th>
+                            <th>Dosen Pendamping</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="penelitian-body">
+                        <!-- Data penelitian akan dimuat secara dinamis -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Halaman Admin -->
+        <section id="admin" class="page">
+            <div class="card">
+                <h2>Panel Admin</h2>
+                <p>Gunakan panel admin berikut untuk mengelola konten website Laboratorium Fisika Teori dan Komputasi FMIPA Unhas:</p>
+                
+                <div class="admin-panel">
+                    <div class="admin-section">
+                        <h3><i class="fas fa-image"></i> Kelola Galeri</h3>
+                        <div class="form-group">
+                            <label for="gallery-upload">Unggah Gambar Baru</label>
+                            <input type="file" id="gallery-upload" class="form-control" accept="image/*">
+                        </div>
+                        <button class="btn btn-primary" id="upload-gallery-btn">Unggah Gambar</button>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <h4>Gambar yang Diunggah</h4>
+                            <div class="gallery" id="admin-gallery-container">
+                                <!-- Gambar galeri admin akan dimuat di sini -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-section">
+                        <h3><i class="fas fa-user-tie"></i> Kelola Data Dosen</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dosen-name">Nama Dosen</label>
+                                <input type="text" id="dosen-name" class="form-control" placeholder="Masukkan nama dosen">
+                            </div>
+                            <div class="form-group">
+                                <label for="dosen-role">Jabatan</label>
+                                <input type="text" id="dosen-role" class="form-control" placeholder="Masukkan jabatan dosen">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dosen-expertise">Bidang Keahlian</label>
+                                <input type="text" id="dosen-expertise" class="form-control" placeholder="Masukkan bidang keahlian">
+                            </div>
+                            <div class="form-group">
+                                <label for="dosen-email">Email</label>
+                                <input type="email" id="dosen-email" class="form-control" placeholder="Masukkan email">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dosen-photo">Foto Dosen</label>
+                            <input type="file" id="dosen-photo" class="form-control" accept="image/*">
+                        </div>
+                        <button class="btn btn-primary" id="add-dosen-btn">Tambah Dosen</button>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <h4>Daftar Dosen</h4>
+                            <div id="admin-dosen-list">
+                                <!-- Daftar dosen untuk admin akan dimuat di sini -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-section">
+                        <h3><i class="fas fa-user-graduate"></i> Kelola Data Mahasiswa</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="student-name">Nama Mahasiswa</label>
+                                <input type="text" id="student-name" class="form-control" placeholder="Masukkan nama mahasiswa">
+                            </div>
+                            <div class="form-group">
+                                <label for="student-nim">NIM</label>
+                                <input type="text" id="student-nim" class="form-control" placeholder="Masukkan NIM">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-program">Program Studi</label>
+                            <input type="text" id="student-program" class="form-control" placeholder="Masukkan program studi">
+                        </div>
+                        <button class="btn btn-primary" id="add-student-btn">Tambah Mahasiswa</button>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <h4>Daftar Mahasiswa</h4>
+                            <div id="admin-student-list">
+                                <!-- Daftar mahasiswa untuk admin akan dimuat di sini -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-section">
+                        <h3><i class="fas fa-flask"></i> Kelola Data Penelitian</h3>
+                        <div class="form-group">
+                            <label for="research-title">Judul Penelitian</label>
+                            <input type="text" id="research-title" class="form-control" placeholder="Masukkan judul penelitian">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="researcher-name">Nama Peneliti</label>
+                                <input type="text" id="researcher-name" class="form-control" placeholder="Masukkan nama peneliti">
+                            </div>
+                            <div class="form-group">
+                                <label for="researcher-nim">NIM Peneliti</label>
+                                <input type="text" id="researcher-nim" class="form-control" placeholder="Masukkan NIM peneliti">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="supervisor">Dosen Pendamping</label>
+                            <input type="text" id="supervisor" class="form-control" placeholder="Masukkan nama dosen pendamping">
+                        </div>
+                        <button class="btn btn-primary" id="add-research-btn">Tambah Penelitian</button>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <h4>Daftar Penelitian</h4>
+                            <div id="admin-research-list">
+                                <!-- Daftar penelitian untuk admin akan dimuat di sini -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-section">
+                        <h3><i class="fas fa-cog"></i> Pengaturan Website</h3>
+                        <div class="form-group">
+                            <label for="website-logo">Unggah Logo Baru</label>
+                            <input type="file" id="website-logo" class="form-control" accept="image/*">
+                        </div>
+                        <button class="btn btn-primary" id="update-logo-btn">Perbarui Logo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Edit -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Edit Data</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="modal-body">
+                <!-- Konten modal akan dimuat di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img id="footer-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23ffffff'/><circle cx='50' cy='50' r='40' fill='%230d47a1'/><text x='50' y='58' font-family='Arial' font-size='14' text-anchor='middle' fill='white'>UNHAS</text></svg>" alt="Logo Unhas">
+            </div>
+            
+            <div class="footer-info">
+                <div class="footer-section">
+                    <h3>Kontak Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Gedung FMIPA Lt. 3, Kampus Tamalanrea</p>
+                    <p><i class="fas fa-phone"></i> (0411) 1234567</p>
+                    <p><i class="fas fa-envelope"></i> lftc@unhas.ac.id</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <a href="#" class="footer-nav-link" data-page="beranda">Beranda</a>
+                    <a href="#" class="footer-nav-link" data-page="info-lab">Info Lab</a>
+                    <a href="#" class="footer-nav-link" data-page="dosen">Dosen</a>
+                    <a href="#" class="footer-nav-link" data-page="mahasiswa">Mahasiswa</a>
+                    <a href="#" class="footer-nav-link" data-page="penelitian">Penelitian</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>FMIPA Unhas</h3>
+                    <a href="#">Website FMIPA Unhas</a>
+                    <a href="#">Akademik</a>
+                    <a href="#">Penelitian</a>
+                    <a href="#">Pengabdian Masyarakat</a>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Laboratorium Fisika Teori dan Komputasi FMIPA Unhas. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Awal
+        let data = {
+            gallery: [
+                { id: 1, name: "Lab Komputasi 1", url: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%231976d2'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='white'>Lab Komputasi 1</text></svg>" },
+                { id: 2, name: "Lab Komputasi 2", url: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%231976d2'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='white'>Lab Komputasi 2</text></svg>" },
+                { id: 3, name: "Diskusi Mahasiswa", url: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%231976d2'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='white'>Diskusi Mahasiswa</text></svg>" },
+                { id: 4, name: "Seminar", url: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%231976d2'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='white'>Seminar</text></svg>" }
+            ],
+            dosen: [
+                { id: 1, name: "Prof. Dr. Ahmad Syarif, M.Si.", role: "Kepala Laboratorium", expertise: "Fisika Teori Partikel", email: "ahmad.syarif@unhas.ac.id", photo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23bbdefb'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='%2300244d'>Foto Prof. Ahmad</text></svg>" },
+                { id: 2, name: "Dr. Siti Fatimah, M.Si.", role: "Anggota Laboratorium", expertise: "Fisika Material Komputasi", email: "siti.fatimah@unhas.ac.id", photo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23bbdefb'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='%2300244d'>Foto Dr. Siti</text></svg>" },
+                { id: 3, name: "Dr. Muhammad Rizki, M.Si.", role: "Anggota Laboratorium", expertise: "Fisika Statistik", email: "m.rizki@unhas.ac.id", photo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23bbdefb'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='%2300244d'>Foto Dr. Rizki</text></svg>" },
+                { id: 4, name: "Dr. Andi Pratama, M.Si.", role: "Anggota Laboratorium", expertise: "Komputasi Kuantum", email: "andi.pratama@unhas.ac.id", photo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23bbdefb'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='%2300244d'>Foto Dr. Andi</text></svg>" },
+                { id: 5, name: "Dr. Nurul Hidayat, M.Si.", role: "Anggota Laboratorium", expertise: "Fisika Nuklir Teori", email: "nurul.hidayat@unhas.ac.id", photo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23bbdefb'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='%2300244d'>Foto Dr. Nurul</text></svg>" },
+                { id: 6, name: "Dr. Rina Dewi, M.Si.", role: "Anggota Laboratorium", expertise: "Fisika Komputasi Biomedis", email: "rina.dewi@unhas.ac.id", photo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23bbdefb'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='%2300244d'>Foto Dr. Rina</text></svg>" }
+            ],
+            mahasiswa: [
+                { id: 1, name: "Andi Saputra", nim: "H071191001", program: "Fisika" },
+                { id: 2, name: "Maya Sari", nim: "H071191002", program: "Fisika" },
+                { id: 3, name: "Rizki Ramadhan", nim: "H071191003", program: "Fisika" },
+                { id: 4, name: "Sinta Dewi", nim: "H071191004", program: "Fisika" },
+                { id: 5, name: "Fajar Nugroho", nim: "H071191005", program: "Fisika" },
+                { id: 6, name: "Dian Permata", nim: "H071191006", program: "Fisika" },
+                { id: 7, name: "Budi Santoso", nim: "H071191007", program: "Fisika" },
+                { id: 8, name: "Rina Wati", nim: "H071191008", program: "Fisika" }
+            ],
+            penelitian: [
+                { id: 1, title: "Simulasi Dinamika Molekular pada Material Nano", researcher: "Andi Saputra", nim: "H071191001", supervisor: "Prof. Dr. Ahmad Syarif, M.Si." },
+                { id: 2, title: "Pemodelan Sifat Magnetik Material Feroelektrik", researcher: "Maya Sari", nim: "H071191002", supervisor: "Dr. Siti Fatimah, M.Si." },
+                { id: 3, title: "Studi Teori Medan Kuantum pada Sistem Terkondensasi", researcher: "Rizki Ramadhan", nim: "H071191003", supervisor: "Dr. Muhammad Rizki, M.Si." },
+                { id: 4, title: "Algoritma Kuantum untuk Optimasi", researcher: "Sinta Dewi", nim: "H071191004", supervisor: "Dr. Andi Pratama, M.Si." },
+                { id: 5, title: "Simulasi Monte Carlo pada Sistem Spin", researcher: "Fajar Nugroho", nim: "H071191005", supervisor: "Dr. Nurul Hidayat, M.Si." },
+                { id: 6, title: "Pemodelan Interaksi Protein-Ligan dengan Metode Komputasi", researcher: "Dian Permata", nim: "H071191006", supervisor: "Dr. Rina Dewi, M.Si." }
+            ],
+            logo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23ffffff'/><circle cx='50' cy='50' r='40' fill='%230d47a1'/><text x='50' y='58' font-family='Arial' font-size='14' text-anchor='middle' fill='white'>UNHAS</text></svg>"
+        };
+
+        // Fungsi untuk memuat data dari localStorage
+        function loadData() {
+            const savedData = localStorage.getItem('labFisikaData');
+            if (savedData) {
+                data = JSON.parse(savedData);
+            }
+        }
+
+        // Fungsi untuk menyimpan data ke localStorage
+        function saveData() {
+            localStorage.setItem('labFisikaData', JSON.stringify(data));
+        }
+
+        // Fungsi untuk membuat bintang bergerak
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Posisi acak
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                // Ukuran acak
+                const size = Math.random() * 3;
+                
+                // Durasi animasi acak
+                const duration = 3 + Math.random() * 7;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Fungsi untuk render galeri
+        function renderGallery() {
+            const container = document.getElementById('gallery-container');
+            container.innerHTML = '';
+
+            data.gallery.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `<img src="${item.url}" alt="${item.name}">`;
+                container.appendChild(galleryItem);
+            });
+        }
+
+        // Fungsi untuk render galeri admin
+        function renderAdminGallery() {
+            const container = document.getElementById('admin-gallery-container');
+            container.innerHTML = '';
+
+            data.gallery.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <img src="${item.url}" alt="${item.name}">
+                    <div class="action-buttons" style="position: absolute; bottom: 10px; right: 10px;">
+                        <button class="btn btn-danger btn-sm" onclick="deleteGalleryItem(${item.id})">Hapus</button>
+                    </div>
+                `;
+                container.appendChild(galleryItem);
+            });
+        }
+
+        // Fungsi untuk render dosen
+        function renderDosen() {
+            const container = document.getElementById('dosen-container');
+            container.innerHTML = '';
+
+            data.dosen.forEach(dosen => {
+                const card = document.createElement('div');
+                card.className = 'profile-card';
+                card.innerHTML = `
+                    <div class="profile-img">
+                        <img src="${dosen.photo}" alt="${dosen.name}">
+                    </div>
+                    <div class="profile-info">
+                        <h3>${dosen.name}</h3>
+                        <p>${dosen.role}</p>
+                        <p>Bidang Keahlian: ${dosen.expertise}</p>
+                        <p>Email: ${dosen.email}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Fungsi untuk render dosen admin
+        function renderAdminDosen() {
+            const container = document.getElementById('admin-dosen-list');
+            container.innerHTML = '';
+
+            data.dosen.forEach(dosen => {
+                const item = document.createElement('div');
+                item.className = 'card';
+                item.style.marginBottom = '1rem';
+                item.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4>${dosen.name}</h4>
+                            <p>${dosen.role} - ${dosen.expertise}</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary btn-sm" onclick="editDosen(${dosen.id})">Edit</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteDosen(${dosen.id})">Hapus</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Fungsi untuk render mahasiswa
+        function renderMahasiswa() {
+            const container = document.getElementById('mahasiswa-body');
+            container.innerHTML = '';
+
+            data.mahasiswa.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${student.name}</td>
+                    <td>${student.nim}</td>
+                    <td>${student.program}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm" onclick="editMahasiswa(${student.id})">Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteMahasiswa(${student.id})">Hapus</button>
+                    </td>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk render mahasiswa admin
+        function renderAdminMahasiswa() {
+            const container = document.getElementById('admin-student-list');
+            container.innerHTML = '';
+
+            data.mahasiswa.forEach(student => {
+                const item = document.createElement('div');
+                item.className = 'card';
+                item.style.marginBottom = '1rem';
+                item.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4>${student.name}</h4>
+                            <p>${student.nim} - ${student.program}</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary btn-sm" onclick="editMahasiswa(${student.id})">Edit</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteMahasiswa(${student.id})">Hapus</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Fungsi untuk render penelitian
+        function renderPenelitian() {
+            const container = document.getElementById('penelitian-body');
+            container.innerHTML = '';
+
+            data.penelitian.forEach(research => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${research.title}</td>
+                    <td>${research.researcher}</td>
+                    <td>${research.nim}</td>
+                    <td>${research.supervisor}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm" onclick="editPenelitian(${research.id})">Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deletePenelitian(${research.id})">Hapus</button>
+                    </td>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk render penelitian admin
+        function renderAdminPenelitian() {
+            const container = document.getElementById('admin-research-list');
+            container.innerHTML = '';
+
+            data.penelitian.forEach(research => {
+                const item = document.createElement('div');
+                item.className = 'card';
+                item.style.marginBottom = '1rem';
+                item.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4>${research.title}</h4>
+                            <p>${research.researcher} (${research.nim}) - ${research.supervisor}</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary btn-sm" onclick="editPenelitian(${research.id})">Edit</button>
+                            <button class="btn btn-danger btn-sm" onclick="deletePenelitian(${research.id})">Hapus</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Fungsi untuk memperbarui logo
+        function updateLogo() {
+            const headerLogo = document.getElementById('logo-img');
+            const footerLogo = document.getElementById('footer-logo');
+            
+            if (data.logo) {
+                headerLogo.src = data.logo;
+                footerLogo.src = data.logo;
+            }
+        }
+
+        // Fungsi untuk menambah item galeri
+        function addGalleryItem(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const newItem = {
+                    id: Date.now(),
+                    name: file.name,
+                    url: e.target.result
+                };
+                data.gallery.push(newItem);
+                saveData();
+                renderGallery();
+                renderAdminGallery();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Fungsi untuk menghapus item galeri
+        function deleteGalleryItem(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus gambar ini?')) {
+                data.gallery = data.gallery.filter(item => item.id !== id);
+                saveData();
+                renderGallery();
+                renderAdminGallery();
+            }
+        }
+
+        // Fungsi untuk menambah dosen
+        function addDosen(name, role, expertise, email, photoFile) {
+            if (photoFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newDosen = {
+                        id: Date.now(),
+                        name,
+                        role,
+                        expertise,
+                        email,
+                        photo: e.target.result
+                    };
+                    data.dosen.push(newDosen);
+                    saveData();
+                    renderDosen();
+                    renderAdminDosen();
+                    resetDosenForm();
+                };
+                reader.readAsDataURL(photoFile);
+            } else {
+                const newDosen = {
+                    id: Date.now(),
+                    name,
+                    role,
+                    expertise,
+                    email,
+                    photo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23bbdefb'/><text x='100' y='110' font-family='Arial' font-size='16' text-anchor='middle' fill='%2300244d'>Foto Dosen</text></svg>"
+                };
+                data.dosen.push(newDosen);
+                saveData();
+                renderDosen();
+                renderAdminDosen();
+                resetDosenForm();
+            }
+        }
+
+        // Fungsi untuk mengedit dosen
+        function editDosen(id) {
+            const dosen = data.dosen.find(d => d.id === id);
+            if (!dosen) return;
+
+            const modal = document.getElementById('edit-modal');
+            const modalBody = document.getElementById('modal-body');
+            const modalTitle = document.getElementById('modal-title');
+
+            modalTitle.textContent = 'Edit Data Dosen';
+            modalBody.innerHTML = `
+                <div class="form-group">
+                    <label for="edit-dosen-name">Nama Dosen</label>
+                    <input type="text" id="edit-dosen-name" class="form-control" value="${dosen.name}">
+                </div>
+                <div class="form-group">
+                    <label for="edit-dosen-role">Jabatan</label>
+                    <input type="text" id="edit-dosen-role" class="form-control" value="${dosen.role}">
+                </div>
+                <div class="form-group">
+                    <label for="edit-dosen-expertise">Bidang Keahlian</label>
+                    <input type="text" id="edit-dosen-expertise" class="form-control" value="${dosen.expertise}">
+                </div>
+                <div class="form-group">
+                    <label for="edit-dosen-email">Email</label>
+                    <input type="email" id="edit-dosen-email" class="form-control" value="${dosen.email}">
+                </div>
+                <div class="form-group">
+                    <label for="edit-dosen-photo">Foto Dosen (Opsional)</label>
+                    <input type="file" id="edit-dosen-photo" class="form-control" accept="image/*">
+                </div>
+                <button class="btn btn-primary" onclick="updateDosen(${id})">Perbarui Data</button>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        // Fungsi untuk memperbarui dosen
+        function updateDosen(id) {
+            const name = document.getElementById('edit-dosen-name').value;
+            const role = document.getElementById('edit-dosen-role').value;
+            const expertise = document.getElementById('edit-dosen-expertise').value;
+            const email = document.getElementById('edit-dosen-email').value;
+            const photoFile = document.getElementById('edit-dosen-photo').files[0];
+
+            if (!name || !role || !expertise || !email) {
+                alert('Harap isi semua field!');
+                return;
+            }
+
+            const dosenIndex = data.dosen.findIndex(d => d.id === id);
+            if (dosenIndex === -1) return;
+
+            if (photoFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    data.dosen[dosenIndex] = {
+                        ...data.dosen[dosenIndex],
+                        name,
+                        role,
+                        expertise,
+                        email,
+                        photo: e.target.result
+                    };
+                    saveData();
+                    renderDosen();
+                    renderAdminDosen();
+                    closeModal();
+                };
+                reader.readAsDataURL(photoFile);
+            } else {
+                data.dosen[dosenIndex] = {
+                    ...data.dosen[dosenIndex],
+                    name,
+                    role,
+                    expertise,
+                    email
+                };
+                saveData();
+                renderDosen();
+                renderAdminDosen();
+                closeModal();
+            }
+        }
+
+        // Fungsi untuk menghapus dosen
+        function deleteDosen(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data dosen ini?')) {
+                data.dosen = data.dosen.filter(d => d.id !== id);
+                saveData();
+                renderDosen();
+                renderAdminDosen();
+            }
+        }
+
+        // Fungsi untuk reset form dosen
+        function resetDosenForm() {
+            document.getElementById('dosen-name').value = '';
+            document.getElementById('dosen-role').value = '';
+            document.getElementById('dosen-expertise').value = '';
+            document.getElementById('dosen-email').value = '';
+            document.getElementById('dosen-photo').value = '';
+        }
+
+        // Fungsi untuk menambah mahasiswa
+        function addMahasiswa(name, nim, program) {
+            const newStudent = {
+                id: Date.now(),
+                name,
+                nim,
+                program
+            };
+            data.mahasiswa.push(newStudent);
+            saveData();
+            renderMahasiswa();
+            renderAdminMahasiswa();
+            resetMahasiswaForm();
+        }
+
+        // Fungsi untuk mengedit mahasiswa
+        function editMahasiswa(id) {
+            const student = data.mahasiswa.find(s => s.id === id);
+            if (!student) return;
+
+            const modal = document.getElementById('edit-modal');
+            const modalBody = document.getElementById('modal-body');
+            const modalTitle = document.getElementById('modal-title');
+
+            modalTitle.textContent = 'Edit Data Mahasiswa';
+            modalBody.innerHTML = `
+                <div class="form-group">
+                    <label for="edit-student-name">Nama Mahasiswa</label>
+                    <input type="text" id="edit-student-name" class="form-control" value="${student.name}">
+                </div>
+                <div class="form-group">
+                    <label for="edit-student-nim">NIM</label>
+                    <input type="text" id="edit-student-nim" class="form-control" value="${student.nim}">
+                </div>
+                <div class="form-group">
+                    <label for="edit-student-program">Program Studi</label>
+                    <input type="text" id="edit-student-program" class="form-control" value="${student.program}">
+                </div>
+                <button class="btn btn-primary" onclick="updateMahasiswa(${id})">Perbarui Data</button>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        // Fungsi untuk memperbarui mahasiswa
+        function updateMahasiswa(id) {
+            const name = document.getElementById('edit-student-name').value;
+            const nim = document.getElementById('edit-student-nim').value;
+            const program = document.getElementById('edit-student-program').value;
+
+            if (!name || !nim || !program) {
+                alert('Harap isi semua field!');
+                return;
+            }
+
+            const studentIndex = data.mahasiswa.findIndex(s => s.id === id);
+            if (studentIndex === -1) return;
+
+            data.mahasiswa[studentIndex] = {
+                ...data.mahasiswa[studentIndex],
+                name,
+                nim,
+                program
+            };
+            saveData();
+            renderMahasiswa();
+            renderAdminMahasiswa();
+            closeModal();
+        }
+
+        // Fungsi untuk menghapus mahasiswa
+        function deleteMahasiswa(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data mahasiswa ini?')) {
+                data.mahasiswa = data.mahasiswa.filter(s => s.id !== id);
+                saveData();
+                renderMahasiswa();
+                renderAdminMahasiswa();
+            }
+        }
+
+        // Fungsi untuk reset form mahasiswa
+        function resetMahasiswaForm() {
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-nim').value = '';
+            document.getElementById('student-program').value = '';
+        }
+
+        // Fungsi untuk menambah penelitian
+        function addPenelitian(title, researcher, nim, supervisor) {
+            const newResearch = {
+                id: Date.now(),
+                title,
+                researcher,
+                nim,
+                supervisor
+            };
+            data.penelitian.push(newResearch);
+            saveData();
+            renderPenelitian();
+            renderAdminPenelitian();
+            resetPenelitianForm();
+        }
+
+        // Fungsi untuk mengedit penelitian
+        function editPenelitian(id) {
+            const research = data.penelitian.find(r => r.id === id);
+            if (!research) return;
+
+            const modal = document.getElementById('edit-modal');
+            const modalBody = document.getElementById('modal-body');
+            const modalTitle = document.getElementById('modal-title');
+
+            modalTitle.textContent = 'Edit Data Penelitian';
+            modalBody.innerHTML = `
+                <div class="form-group">
+                    <label for="edit-research-title">Judul Penelitian</label>
+                    <input type="text" id="edit-research-title" class="form-control" value="${research.title}">
+                </div>
+                <div class="form-group">
+                    <label for="edit-researcher-name">Nama Peneliti</label>
+                    <input type="text" id="edit-researcher-name" class="form-control" value="${research.researcher}">
+                </div>
+                <div class="form-group">
+                    <label for="edit-researcher-nim">NIM Peneliti</label>
+                    <input type="text" id="edit-researcher-nim" class="form-control" value="${research.nim}">
+                </div>
+                <div class="form-group">
+                    <label for="edit-supervisor">Dosen Pendamping</label>
+                    <input type="text" id="edit-supervisor" class="form-control" value="${research.supervisor}">
+                </div>
+                <button class="btn btn-primary" onclick="updatePenelitian(${id})">Perbarui Data</button>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        // Fungsi untuk memperbarui penelitian
+        function updatePenelitian(id) {
+            const title = document.getElementById('edit-research-title').value;
+            const researcher = document.getElementById('edit-researcher-name').value;
+            const nim = document.getElementById('edit-researcher-nim').value;
+            const supervisor = document.getElementById('edit-supervisor').value;
+
+            if (!title || !researcher || !nim || !supervisor) {
+                alert('Harap isi semua field!');
+                return;
+            }
+
+            const researchIndex = data.penelitian.findIndex(r => r.id === id);
+            if (researchIndex === -1) return;
+
+            data.penelitian[researchIndex] = {
+                ...data.penelitian[researchIndex],
+                title,
+                researcher,
+                nim,
+                supervisor
+            };
+            saveData();
+            renderPenelitian();
+            renderAdminPenelitian();
+            closeModal();
+        }
+
+        // Fungsi untuk menghapus penelitian
+        function deletePenelitian(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data penelitian ini?')) {
+                data.penelitian = data.penelitian.filter(r => r.id !== id);
+                saveData();
+                renderPenelitian();
+                renderAdminPenelitian();
+            }
+        }
+
+        // Fungsi untuk reset form penelitian
+        function resetPenelitianForm() {
+            document.getElementById('research-title').value = '';
+            document.getElementById('researcher-name').value = '';
+            document.getElementById('researcher-nim').value = '';
+            document.getElementById('supervisor').value = '';
+        }
+
+        // Fungsi untuk memperbarui logo
+        function updateLogoFromFile(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                data.logo = e.target.result;
+                saveData();
+                updateLogo();
+                alert('Logo berhasil diperbarui!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            document.getElementById('edit-modal').classList.remove('active');
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load data dari localStorage
+            loadData();
+            
+            // Buat bintang bergerak
+            createStars();
+            
+            // Render semua komponen
+            renderGallery();
+            renderAdminGallery();
+            renderDosen();
+            renderAdminDosen();
+            renderMahasiswa();
+            renderAdminMahasiswa();
+            renderPenelitian();
+            renderAdminPenelitian();
+            updateLogo();
+            
+            // Navigasi antar halaman
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hapus kelas aktif dari semua link dan halaman
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    pages.forEach(page => page.classList.remove('active'));
+                    
+                    // Tambah kelas aktif ke link yang diklik
+                    this.classList.add('active');
+                    
+                    // Tampilkan halaman yang sesuai
+                    const targetPage = this.getAttribute('data-page');
+                    document.getElementById(targetPage).classList.add('active');
+                });
+            });
+            
+            // Navigasi dari footer
+            const footerNavLinks = document.querySelectorAll('.footer-nav-link');
+            footerNavLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hapus kelas aktif dari semua link dan halaman
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    pages.forEach(page => page.classList.remove('active'));
+                    
+                    // Tambah kelas aktif ke link yang sesuai
+                    const targetPage = this.getAttribute('data-page');
+                    document.querySelector(`.nav-link[data-page="${targetPage}"]`).classList.add('active');
+                    
+                    // Tampilkan halaman yang sesuai
+                    document.getElementById(targetPage).classList.add('active');
+                });
+            });
+            
+            // Toggle menu mobile
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.classList.toggle('active');
+            });
+            
+            // Event listener untuk tombol upload galeri
+            document.getElementById('upload-gallery-btn').addEventListener('click', function() {
+                const fileInput = document.getElementById('gallery-upload');
+                if (fileInput.files.length > 0) {
+                    addGalleryItem(fileInput.files[0]);
+                    fileInput.value = '';
+                } else {
+                    alert('Pilih gambar terlebih dahulu!');
+                }
+            });
+            
+            // Event listener untuk tombol tambah dosen
+            document.getElementById('add-dosen-btn').addEventListener('click', function() {
+                const name = document.getElementById('dosen-name').value;
+                const role = document.getElementById('dosen-role').value;
+                const expertise = document.getElementById('dosen-expertise').value;
+                const email = document.getElementById('dosen-email').value;
+                const photoFile = document.getElementById('dosen-photo').files[0];
+                
+                if (!name || !role || !expertise || !email) {
+                    alert('Harap isi semua field!');
+                    return;
+                }
+                
+                addDosen(name, role, expertise, email, photoFile);
+            });
+            
+            // Event listener untuk tombol tambah mahasiswa
+            document.getElementById('add-student-btn').addEventListener('click', function() {
+                const name = document.getElementById('student-name').value;
+                const nim = document.getElementById('student-nim').value;
+                const program = document.getElementById('student-program').value;
+                
+                if (!name || !nim || !program) {
+                    alert('Harap isi semua field!');
+                    return;
+                }
+                
+                addMahasiswa(name, nim, program);
+            });
+            
+            // Event listener untuk tombol tambah penelitian
+            document.getElementById('add-research-btn').addEventListener('click', function() {
+                const title = document.getElementById('research-title').value;
+                const researcher = document.getElementById('researcher-name').value;
+                const nim = document.getElementById('researcher-nim').value;
+                const supervisor = document.getElementById('supervisor').value;
+                
+                if (!title || !researcher || !nim || !supervisor) {
+                    alert('Harap isi semua field!');
+                    return;
+                }
+                
+                addPenelitian(title, researcher, nim, supervisor);
+            });
+            
+            // Event listener untuk tombol update logo
+            document.getElementById('update-logo-btn').addEventListener('click', function() {
+                const fileInput = document.getElementById('website-logo');
+                if (fileInput.files.length > 0) {
+                    updateLogoFromFile(fileInput.files[0]);
+                    fileInput.value = '';
+                } else {
+                    alert('Pilih file logo terlebih dahulu!');
+                }
+            });
+            
+            // Event listener untuk menutup modal
+            document.querySelector('.close-modal').addEventListener('click', closeModal);
+            
+            // Tutup modal saat klik di luar konten modal
+            document.getElementById('edit-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
